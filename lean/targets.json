@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-021230-8149-BeriZelinskyNortonThresholdDifferences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the Norton length $a(n)$ and the Kalita–Saikia length $KS(n)$ by\n\n$$\na(n)=\\min\\left\\{k\\ge 1:\\prod_{r=n}^{n+k-1}\\frac{p_r}{p_r-1}>2\\right\\},\n$$\n\n$$\nKS(n)=\\min\\left\\{k\\ge 1:\\prod_{r=n}^{n+k-1}\\left(\\frac{p_r}{p_r-1}+\\frac{1}{p_r^2}\\right)>2\\right\\}.\n$$\n\nDoes the integer difference $a(n)-KS(n)$ tend to $+\\infty$ as $n\\to\\infty$? Equivalently, for every $M\\in\\mathbb{Z}$, is there a positive integer $N$ such that $a(n)-KS(n)\\ge M$ for every $n\\ge N$?",
+          "title": "Beri–Zelinsky Question 6 on the Norton and Kalita–Saikia threshold difference",
+          "value": "The question asks whether adding $1/p^2$ to each prime factor advances the crossing of $2$ by a number of primes that grows without bound."
+        },
+        "zh": {
+          "statement": "定义 Norton 长度 $a(n)$ 和 Kalita–Saikia 长度 $KS(n)$ 如下。\n\n$$\na(n)=\\min\\left\\{k\\ge 1:\\prod_{r=n}^{n+k-1}\\frac{p_r}{p_r-1}>2\\right\\},\n$$\n\n$$\nKS(n)=\\min\\left\\{k\\ge 1:\\prod_{r=n}^{n+k-1}\\left(\\frac{p_r}{p_r-1}+\\frac{1}{p_r^2}\\right)>2\\right\\}.\n$$\n\n当 $n\\to\\infty$ 时，整数差 $a(n)-KS(n)$ 是否趋于 $+\\infty$？等价地，是否对每个 $M\\in\\mathbb{Z}$，都存在正整数 $N$，使每个 $n\\ge N$ 都满足 $a(n)-KS(n)\\ge M$？",
+          "title": "Beri–Zelinsky 问题 6（Norton 与 Kalita–Saikia 阈值长度之差）",
+          "value": "该问题考察给每个素数对应的因子加上 $1/p^2$ 后，首次超过 $2$ 所节省的素数个数是否趋于无穷。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Satvik Beri",
+          "Joshua Zelinsky"
+        ],
+        "locator": "Section 2, Question 6, p. 8 (PDF p. 8). Norton’s length is defined by (11) on p. 7. The perturbed length is described before (12) on p. 8 and identified with KNS at parameters (2, 1) after (14) on p. 9.",
+        "path": "README.md",
+        "prior_credit": "Norton introduced the unperturbed length. Satvik Beri and Joshua Zelinsky posed the limit question in arXiv:2505.08160v2. The cited TrureTuring declaration proves that the difference of the two first-crossing lengths tends to positive infinity.",
+        "revision": "97306920bfc55e42d6ed1bbb1561b75a6029b69f",
+        "sha256": "a0cfa807f579341dd0b10c22e38d04b6c035c6aa4b3240720b7ae60bff5b818d"
+      },
+      "state": "preparing",
+      "target_digest": "12a2ee5a4b7ba7923057acc749d0b0a6c803d22a4e11fafb4e542489c2ea4b80"
+    }
+  }
 }
