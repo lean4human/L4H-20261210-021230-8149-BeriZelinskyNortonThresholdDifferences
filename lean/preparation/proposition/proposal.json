@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The starting index $n$ and candidate length $k$ are positive integers. The primes $p_r$ are indexed in increasing order with $p_1=2$.",
+      "id": "prime-index-and-length-domain",
+      "lean_fragment": "  let prime (i : ℕ) : ℕ := Nat.nth Nat.Prime i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)=\\min\\left\\{k\\ge 1:\\prod_{r=n}^{n+k-1}\\frac{p_r}{p_r-1}>2\\right\\},\n$$",
+      "id": "norton-first-crossing",
+      "lean_fragment": "  let a (n : ℕ) : ℕ :=\n    sInf {k : ℕ | 1 ≤ k ∧\n      (2 : ℝ) < ∏ i ∈ Finset.Ico (n - 1) (n - 1 + k), eulerFactor (prime i)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nKS(n)=\\min\\left\\{k\\ge 1:\\prod_{r=n}^{n+k-1}\\left(\\frac{p_r}{p_r-1}+\\frac{1}{p_r^2}\\right)>2\\right\\}.\n$$",
+      "id": "perturbed-first-crossing",
+      "lean_fragment": "  let ksFactor (q : ℕ) : ℝ := eulerFactor q + 1 / (q : ℝ) ^ 2\n  let a (n : ℕ) : ℕ :=\n    sInf {k : ℕ | 1 ≤ k ∧\n      (2 : ℝ) < ∏ i ∈ Finset.Ico (n - 1) (n - 1 + k), eulerFactor (prime i)}\n  let ks (n : ℕ) : ℕ :=\n    sInf {k : ℕ | 1 ≤ k ∧\n      (2 : ℝ) < ∏ i ∈ Finset.Ico (n - 1) (n - 1 + k), ksFactor (prime i)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the integer difference $a(n)-KS(n)$ tend to $+\\infty$ as $n\\to\\infty$? Equivalently, for every $M\\in\\mathbb{Z}$, is there a positive integer $N$ such that $a(n)-KS(n)\\ge M$ for every $n\\ge N$?",
+      "id": "integer-difference-tends-to-positive-infinity",
+      "lean_fragment": "  Filter.Tendsto (fun n => (a n : ℤ) - (ks n : ℤ)) Filter.atTop Filter.atTop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-97306920bfc55e42d6ed1bbb1561b75a6029b69f",
+  "reading": {
+    "en": {
+      "contribution": "The target defines both least positive crossing lengths from the same start and states that their integer difference eventually exceeds every bound. The fixed TrureTuring result proves this limit.",
+      "credit": "Norton introduced the ordinary crossing length. Satvik Beri and Joshua Zelinsky posed Question 6 in arXiv:2505.08160v2. The affirmative Lean result is credited to TrureTuring at its fixed revision.",
+      "motivation": "Adding the reciprocal square of each prime increases its factor. The question asks whether the resulting first crossing of 2 occurs an unbounded number of prime positions earlier as the starting index increases.",
+      "statement": "Define the Norton length $a(n)$ and the Kalita–Saikia length $KS(n)$ by\n\n$$\na(n)=\\min\\left\\{k\\ge 1:\\prod_{r=n}^{n+k-1}\\frac{p_r}{p_r-1}>2\\right\\},\n$$\n\n$$\nKS(n)=\\min\\left\\{k\\ge 1:\\prod_{r=n}^{n+k-1}\\left(\\frac{p_r}{p_r-1}+\\frac{1}{p_r^2}\\right)>2\\right\\}.\n$$\n\nDoes the integer difference $a(n)-KS(n)$ tend to $+\\infty$ as $n\\to\\infty$? Equivalently, for every $M\\in\\mathbb{Z}$, is there a positive integer $N$ such that $a(n)-KS(n)\\ge M$ for every $n\\ge N$?",
+      "title": "Beri–Zelinsky Question 6 on the Norton and Kalita–Saikia threshold difference"
+    },
+    "zh": {
+      "contribution": "冻结目标从同一素数起点定义两种最小正阈值长度，并断言其整数差最终超过任意界。固定的 TrureTuring 声明证明了这个极限。",
+      "credit": "Norton 引入原始阈值长度。Satvik Beri 与 Joshua Zelinsky 在 arXiv:2505.08160v2 提出问题 6。肯定方向的 Lean 解答归于所引固定提交的 TrureTuring 声明。",
+      "motivation": "每项加上对应素数的倒数平方会增大乘积因子。问题考察起始下标增长时，首次严格超过 2 所提前的素数个数是否趋于无穷。",
+      "statement": "定义 Norton 长度 $a(n)$ 和 Kalita–Saikia 长度 $KS(n)$ 如下。\n\n$$\na(n)=\\min\\left\\{k\\ge 1:\\prod_{r=n}^{n+k-1}\\frac{p_r}{p_r-1}>2\\right\\},\n$$\n\n$$\nKS(n)=\\min\\left\\{k\\ge 1:\\prod_{r=n}^{n+k-1}\\left(\\frac{p_r}{p_r-1}+\\frac{1}{p_r^2}\\right)>2\\right\\}.\n$$\n\n当 $n\\to\\infty$ 时，整数差 $a(n)-KS(n)$ 是否趋于 $+\\infty$？等价地，是否对每个 $M\\in\\mathbb{Z}$，都存在正整数 $N$，使每个 $n\\ge N$ 都满足 $a(n)-KS(n)\\ge M$？",
+      "title": "Beri–Zelinsky 问题 6（Norton 与 Kalita–Saikia 阈值长度之差）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-021230-8149-BeriZelinskyNortonThresholdDifferences",
+  "review_scope": {
+    "boundary_cases": "The natural extension at n = 0 duplicates the n = 1 start and yields the same limit. The strict comparison excludes exact threshold equality and positive length excludes the empty product.",
+    "correspondence": {
+      "conclusion": "For every integer lower bound there is a positive cutoff after which the ordinary-minus-perturbed integer difference stays at least that bound.",
+      "correspondence": "The Lean half-open interval starts at the zero-based version of the paper index and has k entries. Natural infima give the least admissible lengths, and the two atTop filters encode the stated limit.",
+      "definitions": "The source defines the Norton length in (11). The least-length prose before (12) and the KNS specialization with parameters (2, 1) after (14) specify the perturbed length.",
+      "hypotheses": "The starting index and candidate length are positive integers. The prime list increases from 2, and both real products must strictly exceed 2.",
+      "reviewer": "site-review-LUs1aj8i3IjOqolBFJvVa2Ps-x4-43WItSliFSsvOWE",
+      "scope": "The target covers the full affirmative limit assertion of Question 6 with the source threshold and perturbation. The all-index Question 5 and the regimes in Questions 12–14 have their own statements.",
+      "source_statement": "Beri and Zelinsky, arXiv:2505.08160v2, Section 2, p. 8, Question 6 asks whether a(n) − KS(n) tends to positive infinity."
+    },
+    "dependencies": "The frozen target imports Mathlib. The proposed proof cites the fixed BeriZelinskyQuestion6.result, whose module supplies the crossing lemmas and uses Mertens estimates and the finite prime-square tail.",
+    "domains": "The paper uses positive natural indices and lengths. Lean enumerates primes by zero-based natural indices, multiplies in the real numbers, and subtracts the lengths in the integers.",
+    "nonvacuity": "The upstream crossing-existence lemmas establish nonempty witness sets for every starting index. The natural infima are attained and the source tail can be reached beyond any cutoff.",
+    "preparer": "site-publication-97306920bfc55e42d6ed1bbb1561b75a6029b69f",
+    "reviewer": "site-review-LUs1aj8i3IjOqolBFJvVa2Ps-x4-43WItSliFSsvOWE",
+    "source_sha256": "a0cfa807f579341dd0b10c22e38d04b6c035c6aa4b3240720b7ae60bff5b818d",
+    "target_digest": "12a2ee5a4b7ba7923057acc749d0b0a6c803d22a4e11fafb4e542489c2ea4b80"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Satvik Beri",
+      "Joshua Zelinsky"
+    ],
+    "locator": "Section 2, Question 6, p. 8 (PDF p. 8). Norton’s length is defined by (11) on p. 7. The perturbed length is described before (12) on p. 8 and identified with KNS at parameters (2, 1) after (14) on p. 9.",
+    "path": "README.md",
+    "prior_credit": "Norton introduced the unperturbed length. Satvik Beri and Joshua Zelinsky posed the limit question in arXiv:2505.08160v2. The cited TrureTuring declaration proves that the difference of the two first-crossing lengths tends to positive infinity.",
+    "revision": "97306920bfc55e42d6ed1bbb1561b75a6029b69f",
+    "sha256": "a0cfa807f579341dd0b10c22e38d04b6c035c6aa4b3240720b7ae60bff5b818d"
+  },
+  "source_digest": "a0cfa807f579341dd0b10c22e38d04b6c035c6aa4b3240720b7ae60bff5b818d",
+  "sources": {
+    "README.md": {
+      "sha256": "a0cfa807f579341dd0b10c22e38d04b6c035c6aa4b3240720b7ae60bff5b818d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let prime (i : ℕ) : ℕ := Nat.nth Nat.Prime i\n  let eulerFactor (q : ℕ) : ℝ := (q : ℝ) / ((q : ℝ) - 1)\n  let ksFactor (q : ℕ) : ℝ := eulerFactor q + 1 / (q : ℝ) ^ 2\n  let a (n : ℕ) : ℕ :=\n    sInf {k : ℕ | 1 ≤ k ∧\n      (2 : ℝ) < ∏ i ∈ Finset.Ico (n - 1) (n - 1 + k), eulerFactor (prime i)}\n  let ks (n : ℕ) : ℕ :=\n    sInf {k : ℕ | 1 ≤ k ∧\n      (2 : ℝ) < ∏ i ∈ Finset.Ico (n - 1) (n - 1 + k), ksFactor (prime i)}\n  Filter.Tendsto (fun n => (a n : ℤ) - (ks n : ℤ)) Filter.atTop Filter.atTop\n",
+    "state": "preparing",
+    "target_digest": "12a2ee5a4b7ba7923057acc749d0b0a6c803d22a4e11fafb4e542489c2ea4b80"
+  },
+  "target_id": "proposition"
+}
