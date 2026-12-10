@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural subtraction gives the same start at n = 0 and n = 1. This finite extension preserves the atTop limit.",
+      "clause": "prime-index-and-length-domain",
+      "conclusion": "For positive n the half-open natural interval Ico (n - 1) (n - 1 + k) contains precisely the indices of the k primes from p_n through p_{n+k-1}.",
+      "definitions": "For a paper index r at least one, the corresponding prime is Nat.nth Nat.Prime (r - 1). This enumerates the primes in increasing order.",
+      "dependencies": "Mathlib supplies Nat.nth, Nat.Prime and Finset.Ico. The upstream file changes Monotone prime to Monotone (Nat.nth Nat.Prime) at line 305.",
+      "hypotheses": "Both crossing definitions enforce 1 ≤ k. The functions apply to every source starting index, including the first prime.",
+      "nonvacuity": "The increasing enumeration supplies a prime at every natural index, and p_1 = 2 gives the first paper index.",
+      "quantifiers": "The source uses every positive starting index and positive integer candidate length. The natural index of the limit ranges over a cofinal set.",
+      "scope_and_credit": "The prime indexing is stated immediately before equation (11) on p. 7. The question uses it for both first-crossing lengths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The k = 0 empty product is excluded. At n = 1 the length-one product equals 2, so the strict test excludes it.",
+      "clause": "norton-first-crossing",
+      "conclusion": "The definition yields the Norton length a(n), with the least k for which the product beginning at p_n crosses 2.",
+      "definitions": "The real Euler factor is q/(q-1). The product uses the same k consecutive primes as equation (11), and sInf gives the least admissible natural length.",
+      "dependencies": "The target uses Mathlib finite products and natural infima. The recorded crossing existence uses the upstream prime-product growth argument.",
+      "hypotheses": "The admissibility predicates are 1 ≤ k and real product strictly greater than 2. Every prime q is at least two, so q-1 is positive.",
+      "nonvacuity": "The fixed upstream norton_crossing_exists and aAlpha_spec at lines 253 and 269 establish an admissible positive k and attainment of the infimum.",
+      "quantifiers": "For each fixed starting index n, take the least candidate over all positive natural lengths k.",
+      "scope_and_credit": "Norton introduced the length quoted by Beri and Zelinsky on p. 7, equation (11). The frozen threshold is the source value 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero is excluded. At n = 1 the length-one perturbed factor is 2 + 1/4 and hence is admissible.",
+      "clause": "perturbed-first-crossing",
+      "conclusion": "The minimum is KS(n), the length at parameters α = 2 and c = 1 in the KNS family identified after equation (14).",
+      "definitions": "Each real Euler factor receives 1/q² before multiplication. The endpoint is p_{n+k-1}, with the candidate k belonging to the perturbed crossing problem.",
+      "dependencies": "The Target uses exact real division, a square and the same Mathlib product interval as the ordinary length. Upstream lines 31–56 give the corresponding definitions.",
+      "hypotheses": "The candidate restriction is 1 ≤ k and the real product must be strictly greater than 2, with the same prime indexing as in the Norton length.",
+      "nonvacuity": "The upstream ks_crossing_exists and KS_spec at lines 285 and 290 establish existence and attainment using the ordinary crossing and factorwise comparison.",
+      "quantifiers": "For each fixed starting index, the infimum ranges over the positive natural candidate lengths of the perturbed product.",
+      "scope_and_credit": "The least-length wording before (12) and the explicit KNS specialization after (14) resolve the printed reuse of a(n) in the upper endpoint of (12).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A cutoff in the natural atTop condition can always be increased to at least one. Thus only the positive paper indices matter.",
+      "clause": "integer-difference-tends-to-positive-infinity",
+      "conclusion": "The target asserts the affirmative answer to Question 6, namely divergence of the ordinary-minus-perturbed difference to positive infinity.",
+      "definitions": "Filter.Tendsto sends the natural atTop filter to integer atTop using a(n) minus KS(n), with both lengths cast before subtraction.",
+      "dependencies": "Mathlib supplies the filters and integer coercions. The solution imports the fixed TrureTuring module and cites result at line 896 for this exact limit.",
+      "hypotheses": "The only inputs are the two defined crossing lengths. The limit imposes no parity or factorization hypothesis on the starting index.",
+      "nonvacuity": "Both lengths exist for every index, and the natural-number tails used in the limit contain arbitrarily large indices.",
+      "quantifiers": "For every M in the integers there exists a positive natural N such that for every n ≥ N the integer difference is at least M.",
+      "scope_and_credit": "Beri and Zelinsky posed Question 6. TrureTuring gives its affirmative formal proof. Question 5 asks about strict separation at every index.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bf97f6d9fd68ae7ee098058a35a40d8912401f319d76f4604de052adbb430274",
+  "repository": "lean4human/L4H-20261210-021230-8149-BeriZelinskyNortonThresholdDifferences",
+  "reviewer_operation": "site-review-LUs1aj8i3IjOqolBFJvVa2Ps-x4-43WItSliFSsvOWE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript contains the prime convention, both least positive crossing definitions and the complete limit question. Equation (11), the least-length prose around (12), the specialization after (14), and Question 6 jointly specify these four clauses. The frozen Lean target implements all four, with strict real inequalities, integer subtraction and the full eventual quantifier. The printed endpoint in (12) is read as the candidate length because the prose minimizes that length and the KNS specialization uses its own crossing length.",
+  "source_digest": "a0cfa807f579341dd0b10c22e38d04b6c035c6aa4b3240720b7ae60bff5b818d",
+  "target_id": "proposition"
+}

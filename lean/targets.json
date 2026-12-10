@@ -24,6 +24,30 @@
           "value": "该问题考察给每个素数对应的因子加上 $1/p^2$ 后，首次超过 $2$ 所节省的素数个数是否趋于无穷。"
         }
       },
+      "review": {
+        "boundary_cases": "The natural extension at n = 0 duplicates the n = 1 start and yields the same limit. The strict comparison excludes exact threshold equality and positive length excludes the empty product.",
+        "correspondence": {
+          "conclusion": "For every integer lower bound there is a positive cutoff after which the ordinary-minus-perturbed integer difference stays at least that bound.",
+          "correspondence": "The Lean half-open interval starts at the zero-based version of the paper index and has k entries. Natural infima give the least admissible lengths, and the two atTop filters encode the stated limit.",
+          "definitions": "The source defines the Norton length in (11). The least-length prose before (12) and the KNS specialization with parameters (2, 1) after (14) specify the perturbed length.",
+          "hypotheses": "The starting index and candidate length are positive integers. The prime list increases from 2, and both real products must strictly exceed 2.",
+          "reviewer": "site-review-LUs1aj8i3IjOqolBFJvVa2Ps-x4-43WItSliFSsvOWE",
+          "scope": "The target covers the full affirmative limit assertion of Question 6 with the source threshold and perturbation. The all-index Question 5 and the regimes in Questions 12–14 have their own statements.",
+          "source_statement": "Beri and Zelinsky, arXiv:2505.08160v2, Section 2, p. 8, Question 6 asks whether a(n) − KS(n) tends to positive infinity."
+        },
+        "dependencies": "The frozen target imports Mathlib. The proposed proof cites the fixed BeriZelinskyQuestion6.result, whose module supplies the crossing lemmas and uses Mertens estimates and the finite prime-square tail.",
+        "domains": "The paper uses positive natural indices and lengths. Lean enumerates primes by zero-based natural indices, multiplies in the real numbers, and subtracts the lengths in the integers.",
+        "evidence": {
+          "audit_sha256": "18a396889953f9760e2a3b3127dc679376ac33a7184c669a570ec3d564ac7882",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bf97f6d9fd68ae7ee098058a35a40d8912401f319d76f4604de052adbb430274"
+        },
+        "nonvacuity": "The upstream crossing-existence lemmas establish nonempty witness sets for every starting index. The natural infima are attained and the source tail can be reached beyond any cutoff.",
+        "preparer": "site-publication-97306920bfc55e42d6ed1bbb1561b75a6029b69f",
+        "reviewer": "site-review-LUs1aj8i3IjOqolBFJvVa2Ps-x4-43WItSliFSsvOWE",
+        "source_sha256": "a0cfa807f579341dd0b10c22e38d04b6c035c6aa4b3240720b7ae60bff5b818d",
+        "target_digest": "12a2ee5a4b7ba7923057acc749d0b0a6c803d22a4e11fafb4e542489c2ea4b80"
+      },
       "source": {
         "authors": [
           "Satvik Beri",
@@ -35,7 +59,7 @@
         "revision": "97306920bfc55e42d6ed1bbb1561b75a6029b69f",
         "sha256": "a0cfa807f579341dd0b10c22e38d04b6c035c6aa4b3240720b7ae60bff5b818d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "12a2ee5a4b7ba7923057acc749d0b0a6c803d22a4e11fafb4e542489c2ea4b80"
     }
   }
